@@ -6,6 +6,7 @@
     <title>Kontak Kopi Tan - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/form.js" defer></script>
+    <script src="js/newsletter.js" defer></script>
     <script src="js/app.js" defer></script>
   </head>
   <body>
@@ -36,29 +37,33 @@
       </section>
 
       <div class="contact-layout">
-        <form id="form-kontak" action="#" method="post" aria-labelledby="form-title">
+        <form id="form-kontak" action="#" method="post" aria-labelledby="form-title" novalidate>
           <h2 id="form-title">Kirim Pesan</h2>
           <p class="field-help">Semua kolom wajib diisi.</p>
+          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
 
           <div class="form-grid">
             <div class="field">
               <label for="nama">Nama lengkap</label>
-              <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3" />
+              <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3" aria-describedby="nama-error" />
+              <p id="nama-error" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="field">
               <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required />
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+              <p id="email-error" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="field">
               <label for="paket">Paket yang diminati</label>
-              <select id="paket" name="paket" required>
+              <select id="paket" name="paket" required aria-describedby="paket-error">
                 <option value="">Pilih paket</option>
                 <option value="rumahan">Paket rumahan</option>
                 <option value="kantor">Paket kantor</option>
                 <option value="reseller">Paket reseller</option>
               </select>
+              <p id="paket-error" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="field">
@@ -68,16 +73,17 @@
                 name="whatsapp"
                 type="tel"
                 inputmode="numeric"
-                pattern="[0-9+ ]{8,15}"
+                pattern="(\+?62|0)8[0-9]{8,11}"
                 autocomplete="tel"
                 required
-                aria-describedby="whatsapp-help"
+                aria-describedby="whatsapp-help whatsapp-error"
               />
               <p id="whatsapp-help" class="field-help">Contoh: 6281234567890 (kode negara, tanpa spasi).</p>
+              <p id="whatsapp-error" class="field-error" aria-live="polite"></p>
             </div>
           </div>
 
-          <fieldset>
+          <fieldset aria-describedby="topik-error">
             <legend>Topik pertanyaan</legend>
             <div class="choice-group">
               <label class="choice"><input type="radio" name="topik" value="produk" required /> Informasi produk</label>
@@ -85,8 +91,9 @@
               <label class="choice"><input type="radio" name="topik" value="kerja-sama" /> Kerja sama</label>
             </div>
           </fieldset>
+          <p id="topik-error" class="field-error" aria-live="polite"></p>
 
-          <fieldset>
+          <fieldset aria-describedby="waktu-kontak-error">
             <legend>Waktu kontak yang disukai</legend>
             <div class="choice-group">
               <label class="choice"><input type="radio" name="waktu-kontak" value="pagi" required /> Pagi (08.00-11.00)</label>
@@ -94,11 +101,31 @@
               <label class="choice"><input type="radio" name="waktu-kontak" value="sore" /> Sore (15.00-18.00)</label>
             </div>
           </fieldset>
+          <p id="waktu-kontak-error" class="field-error" aria-live="polite"></p>
 
           <div class="field">
             <label for="pesan">Pesan</label>
-            <textarea id="pesan" name="pesan" rows="5" required minlength="10"></textarea>
+            <textarea id="pesan" name="pesan" rows="5" required minlength="20" aria-describedby="pesan-error"></textarea>
+            <p id="pesan-error" class="field-error" aria-live="polite"></p>
           </div>
+
+          <div class="field field--check">
+            <label class="choice" for="setuju">
+              <input id="setuju" name="setuju" type="checkbox" value="ya" required aria-describedby="setuju-error" />
+              Saya setuju data dummy ini ditampilkan sebagai preview.
+            </label>
+            <p id="setuju-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <section class="preferences-panel" aria-labelledby="pref-title">
+            <h3 id="pref-title">Preferensi Kontak</h3>
+            <p class="field-help">Menyimpan paket, topik, dan waktu kontak di browser ini saja. Nama, email, nomor WhatsApp, dan pesan tidak disimpan.</p>
+            <div class="form-actions">
+              <button type="button" id="simpan-preferensi">Simpan Preferensi</button>
+              <button type="button" id="hapus-preferensi" class="button--outline">Hapus Preferensi</button>
+            </div>
+            <p id="preferensi-status" class="form-feedback" aria-live="polite"></p>
+          </section>
 
           <div class="form-actions">
             <button type="submit">Tampilkan Preview</button>
@@ -124,9 +151,19 @@
             Jl. HOS Cokroaminoto No. 12, Pekalongan, Jawa Tengah<br />
             <a href="https://maps.google.com/?q=Kopi+Tan+Pekalongan" target="_blank" rel="noopener">Lihat di Google Maps</a>
           </address>
+
+          <h3>Newsletter</h3>
+          <form id="form-newsletter" novalidate>
+            <div class="field">
+              <label for="newsletter-email">Email untuk promo</label>
+              <input id="newsletter-email" name="newsletter-email" type="email" autocomplete="email" required aria-describedby="newsletter-error" />
+              <p id="newsletter-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <button type="submit">Berlangganan</button>
+            <p id="newsletter-status" class="form-feedback" aria-live="polite"></p>
+          </form>
         </aside>
       </div>
-
       <section class="preview-section" aria-labelledby="preview-title">
         <h2 id="preview-title">Preview Data</h2>
         <pre id="preview-form" aria-live="polite">Data form akan muncul setelah tombol dikirim.</pre>
