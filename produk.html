@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Produk Kopi Tan - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>
   </head>
   <body data-page="produk">
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -164,9 +164,10 @@
       <section class="section" aria-labelledby="produk-dinamis-title">
         <div class="section-header">
           <p class="eyebrow">Katalog Interaktif</p>
-          <h2 id="produk-dinamis-title">Produk dari Data Lokal</h2>
-          <p id="produk-ringkasan" aria-live="polite">Data produk akan dimuat melalui JavaScript.</p>
-          <p id="produk-unggulan">Produk unggulan akan ditentukan melalui JavaScript.</p>
+          <h2 id="produk-dinamis-title">Produk dari Data JSON</h2>
+          <p id="catalog-status" class="catalog-status" aria-live="polite">Produk belum dimuat.</p>
+          <p id="produk-ringkasan" aria-live="polite">Menunggu data produk.</p>
+          <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter kategori produk">
           <button type="button" class="filter-button is-active" data-filter="Semua" aria-pressed="true">Semua</button>

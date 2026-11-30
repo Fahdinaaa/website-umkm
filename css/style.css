@@ -1307,3 +1307,37 @@ fieldset.field-group--invalid .choice { border-color: var(--color-danger-text); 
   line-height: 1.8;
   background: #fffdf7;
 }
+
+.catalog-status {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2);
+  color: var(--color-text);
+  font-weight: 700;
+  background: var(--color-surface-soft);
+  border: var(--border-line);
+}
+
+.catalog-status.loading {
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+}
+
+.catalog-status.success {
+  color: var(--color-success-text);
+  background: var(--color-success-bg);
+}
+
+.catalog-status.empty {
+  color: var(--color-muted);
+  background: var(--color-surface-soft);
+  border-style: dashed;
+}
+
+.catalog-status.error {
+  color: var(--color-danger-text);
+  background: var(--color-danger-bg);
+}
+
+.js-product-card .product-img {
+  margin-block: 0 var(--space-2);
+}
