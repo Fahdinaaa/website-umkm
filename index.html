@@ -3,112 +3,108 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Kopi Tan, UMKM kopi lokal dari Pekalongan. Kopi tubruk, cold brew, dan manual brew untuk teman harimu." />
     <title>Kopi Tan - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
+    <script src="js/script.js" defer></script>
   </head>
   <body>
-  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
-  <header class="site-header">
-    <nav class="nav" aria-label="Navigasi utama">
-      <a class="brand" href="index.html">
-        <img class="brand-logo" src="assets/images/logo.jpg" width="1734" height="592" alt="Logo Kopi Tan" />
-      </a>
-      <ul>
-        <li><a aria-current="page" href="index.html">Beranda</a></li>
-        <li><a href="tentang.html">Tentang Kami</a></li>
-        <li><a href="produk.html">Produk</a></li>
-        <li><a href="galeri.html">Galeri</a></li>
-        <li><a href="kontak.html">Kontak</a></li>
-      </ul>
-    </nav>
-  </header>
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+    <header class="site-header">
+      <nav class="nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a aria-current="page" href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
 
-  <main id="konten">
+    <main id="konten">
       <section class="hero hero--home" aria-labelledby="hero-title">
-        <div class="hero-inner">
-          <div class="hero-content">
-            <p class="eyebrow">Kopi Tan &middot; UMKM Pekalongan</p>
-            <h1 id="hero-title">Kopi lokal pilihan <em>untuk teman harimu.</em></h1>
+        <div class="hero-layered-stage">
+          <!-- Lapisan bawah (z-index: 1): judul besar -->
+          <h1 id="hero-title" class="hero-layered-title">KOPI TAN</h1>
+
+          <!-- Lapisan depan (z-index: 2): foto gelas, subjudul, dan tombol aksi -->
+          <div class="hero-layered-front">
+            <img
+              class="hero-layered-img"
+              src="assets/images/gelas.png"
+              width="768"
+              height="677"
+              fetchpriority="high"
+              alt="Dua gelas kopi susu dingin Kopi Tan dipegang tangan"
+            />
             <p class="hero-lead">
-              Teman belajar, bekerja, dan berdiskusi. Diseduh dari biji kopi lokal
-              dan disajikan segar setiap hari.
+              Kopi lokal pilihan untuk teman belajar, bekerja, dan berdiskusi.
+              Diseduh segar setiap hari di Pekalongan.
             </p>
             <div class="hero-actions">
               <a class="button" href="produk.html">Lihat Produk</a>
-              <button id="promoButton" class="button--outline" type="button" aria-pressed="false">Lihat promo hari ini</button>
+              <button id="promoButton" class="button button--outline" type="button" aria-pressed="false">Lihat promo hari ini</button>
             </div>
-            <dl class="hero-meta">
-              <div>
-                <dt>Lokasi</dt>
-                <dd>Pekalongan</dd>
-              </div>
-              <div>
-                <dt>Senin - Jumat</dt>
-                <dd>08.00 - 21.00</dd>
-              </div>
-              <div>
-                <dt>Menu</dt>
-                <dd>6 kopi, 5 aksesori</dd>
-              </div>
-            </dl>
           </div>
         </div>
       </section>
 
       <div class="page">
-      <section aria-labelledby="produk-title">
-        <h2 id="produk-title">Produk Unggulan</h2>
-        <div class="product-list">
-  <article class="product-card">
-    <img class="product-img" src="assets/images/kopi-tubruk.jpg" width="800" height="800" loading="lazy" alt="Secangkir Kopi Tubruk Signature panas dengan aroma kuat" />
-    <h3>Kopi Tubruk Signature</h3>
-    <p>Rasa klasik dengan aroma kuat untuk teman memulai hari.</p>
-    <p class="price">Rp45.000</p>
-  </article>
-  <article class="product-card">
-    <img class="product-img" src="assets/images/cold-brew-aren.jpg" width="800" height="800" loading="lazy" alt="Segelas Cold Brew Aren dingin dengan es" />
-    <h3>Cold Brew Aren</h3>
-    <p>Minuman kopi dingin dengan manis aren yang seimbang.</p>
-    <p class="price">Rp22.000</p>
-  </article>
-</div>
-      </section>
+        <section aria-labelledby="produk-title">
+          <h2 id="produk-title">Produk Unggulan</h2>
+          <div class="product-grid">
+            <article class="product-card">
+              <span class="product-badge">Terlaris</span>
+              <img class="product-img" src="assets/images/kopi-tubruk.jpg" width="800" height="800" loading="lazy" alt="Secangkir Kopi Tubruk Signature panas dengan aroma kuat" />
+              <p class="category-note">Kopi seduh klasik</p>
+              <h3>Kopi Tubruk Signature</h3>
+              <p>Rasa klasik dengan aroma kuat untuk teman memulai hari.</p>
+              <p class="price">Rp45.000</p>
+            </article>
+            <article class="product-card">
+              <span class="product-badge">Segar</span>
+              <img class="product-img" src="assets/images/cold-brew-aren.jpg" width="800" height="800" loading="lazy" alt="Segelas Cold Brew Aren dingin dengan es" />
+              <p class="category-note">Minuman dingin</p>
+              <h3>Cold Brew Aren</h3>
+              <p>Minuman kopi dingin dengan manis aren yang seimbang.</p>
+              <p class="price">Rp22.000</p>
+            </article>
+            <article class="product-card">
+              <span class="product-badge">Seduh langsung</span>
+              <img class="product-img" src="assets/images/proses-seduh.jpg" width="5733" height="3822" loading="lazy" alt="Proses menyeduh Manual Brew V60 secara perlahan" />
+              <p class="category-note">Seduh manual</p>
+              <h3>Manual Brew V60</h3>
+              <p>Diseduh langsung saat dipesan, jadi rasanya selalu segar.</p>
+              <p class="price">Rp25.000</p>
+            </article>
+          </div>
+        </section>
 
-            <section aria-labelledby="jam-lokasi-title">
-        <h2 id="jam-lokasi-title">Jam Buka, Lokasi &amp; Kontak</h2>
-        <div class="info-grid">
-          <div>
-            <h3>Jam Operasional</h3>
-            <ul class="hours">
-              <li><span>Senin - Jumat</span><span>08.00 - 21.00</span></li>
-              <li><span>Sabtu - Minggu</span><span>09.00 - 22.00</span></li>
-            </ul>
+        <section aria-labelledby="jam-lokasi-title">
+          <h2 id="jam-lokasi-title">Jam Buka &amp; Lokasi</h2>
+          <div class="info-grid">
+            <div>
+              <h3>Jam Operasional</h3>
+              <ul class="hours">
+                <li><span>Senin - Jumat</span><span>08.00 - 21.00</span></li>
+                <li><span>Sabtu - Minggu</span><span>09.00 - 22.00</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Lokasi</h3>
+              <address>
+                Jl. HOS Cokroaminoto No. 12, Pekalongan, Jawa Tengah<br />
+                <a href="https://maps.google.com/?q=Kopi+Tan+Pekalongan" target="_blank" rel="noopener">Lihat di Google Maps</a>
+              </address>
+            </div>
           </div>
-          <div>
-            <h3>Lokasi</h3>
-            <address>
-              Jl. HOS Cokroaminoto No. 12, Pekalongan, Jawa Tengah<br />
-              <a href="https://maps.google.com/?q=Kopi+Tan+Pekalongan" target="_blank" rel="noopener">
-                Lihat di Google Maps
-              </a>
-            </address>
-          </div>
-          <div>
-            <h3>Kontak</h3>
-            <p>
-              <a href="https://wa.me/6282313441365">
-                Hubungi Kopi Tan Melalui WhatsApp
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
+        </section>
       </div>
     </main>
+
     <footer class="site-footer">
-  <p>&copy; 2026 Kopi Tan . Data pada halaman ini bersifat dummy.</p>
-</footer>
-    <script src="js/script.js"></script>
+      <p>&copy; 2026 Kopi Tan. Data pada halaman ini bersifat dummy.</p>
+    </footer>
   </body>
 </html>
