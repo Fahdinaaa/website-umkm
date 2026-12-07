@@ -7,6 +7,7 @@
     "stock": 24,
     "featured": true,
     "image": "assets/images/kopi-tubruk.jpg",
+    "alt": "Secangkir Kopi Tubruk Signature panas dengan aroma kuat",
     "description": "Rasa klasik dengan aroma kuat untuk teman memulai hari."
   },
   {
@@ -17,6 +18,7 @@
     "stock": 12,
     "featured": true,
     "image": "assets/images/cold-brew-aren.jpg",
+    "alt": "Segelas Cold Brew Aren dingin dengan es",
     "description": "Minuman kopi dingin dengan manis aren yang seimbang."
   },
   {
@@ -27,6 +29,7 @@
     "stock": 4,
     "featured": false,
     "image": "assets/images/proses-seduh.jpg",
+    "alt": "Proses menyeduh Manual Brew V60 secara perlahan",
     "description": "Diseduh langsung saat dipesan, jadi rasanya selalu segar."
   },
   {
@@ -37,6 +40,7 @@
     "stock": 0,
     "featured": false,
     "image": "assets/images/salted-caramel-latte.jpg",
+    "alt": "Segelas Salted Caramel Latte dengan foam lembut dan taburan bubuk karamel",
     "description": "Perpaduan espresso, susu lembut, dan karamel asin yang seimbang."
   },
   {
@@ -47,7 +51,8 @@
     "stock": 9,
     "featured": false,
     "image": "assets/images/dirty-latte.jpg",
-    "description": "Espresso segar dituang langsung di atas susu dingin."
+    "alt": "Dirty Latte dengan espresso dituang di atas susu dingin bersama es",
+    "description": "Espresso segar dituang langsung di atas susu dingin, tampilan dan rasanya khas."
   },
   {
     "id": "butterscotch-latte",
@@ -57,56 +62,7 @@
     "stock": 3,
     "featured": false,
     "image": "assets/images/butterscotch.jpg",
-    "description": "Latte manis dengan sentuhan butterscotch dan whipped cream."
-  },
-  {
-    "id": "tumbler-kopi-tan",
-    "name": "Tumbler Kopi Tan",
-    "category": "Aksesori",
-    "price": 85000,
-    "stock": 15,
-    "featured": false,
-    "image": "assets/images/tumbler.jpg",
-    "description": "Tumbler 600 ml hitam doff, pas dibawa ke kantor atau kampus."
-  },
-  {
-    "id": "mug-keramik",
-    "name": "Mug Keramik",
-    "category": "Aksesori",
-    "price": 55000,
-    "stock": 8,
-    "featured": false,
-    "image": "assets/images/mug.jpg",
-    "description": "Mug keramik hitam bertekstur, nyaman untuk menyeduh di rumah."
-  },
-  {
-    "id": "tote-bag-kanvas",
-    "name": "Tote Bag Kanvas",
-    "category": "Aksesori",
-    "price": 45000,
-    "stock": 20,
-    "featured": false,
-    "image": "assets/images/totebag.jpg",
-    "description": "Tas kanvas krem bertali hitam untuk bawaan sehari-hari."
-  },
-  {
-    "id": "apron-barista",
-    "name": "Apron Barista",
-    "category": "Aksesori",
-    "price": 120000,
-    "stock": 2,
-    "featured": false,
-    "image": "assets/images/apron.jpg",
-    "description": "Apron kanvas dengan saku depan, seperti yang dipakai barista."
-  },
-  {
-    "id": "gift-box-kopi-tan",
-    "name": "Gift Box Kopi Tan",
-    "category": "Aksesori",
-    "price": 150000,
-    "stock": 6,
-    "featured": false,
-    "image": "assets/images/giftbox.jpg",
-    "description": "Kotak hadiah berisi kantong kanvas dan toples biji kopi pilihan."
+    "alt": "Butterscotch Latte disajikan dengan whipped cream, wafer, dan biji kopi hias",
+    "description": "Latte manis dengan sentuhan butterscotch dan topping whipped cream lembut."
   }
 ]

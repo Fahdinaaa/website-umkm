@@ -16,8 +16,6 @@
   );
   const grupRadio = ["topik", "waktu-kontak"];
 
-  console.log("Field form P12:", fields);
-
   const PESAN_FIELD = {
     nama: {
       valueMissing: "Nama wajib diisi.",

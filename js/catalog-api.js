@@ -10,14 +10,6 @@ let products = [];
 let activeCategory = "Semua";
 let isLoaded = false;
 
-console.log("Target P13:", {
-  catalogStatus,
-  produkGrid,
-  produkRingkasan,
-  produkUnggulan,
-  jumlahTombolFilter: tombolFilter.length,
-});
-
 function formatRupiah(nilai) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -48,8 +40,8 @@ function labelKategori(category) {
       return "Seduh manual";
     case "Creamy":
       return "Kopi susu";
-    case "Aksesori":
-      return "Aksesori & merchandise";
+    case "Bundling":
+      return "Paket bundling";
     default:
       return "Produk UMKM";
   }
@@ -78,30 +70,38 @@ function createProductCard(product) {
   const card = document.createElement("article");
   card.classList.add("js-product-card");
 
-  if (product.featured) {
-    const badge = document.createElement("span");
-    badge.classList.add("featured-badge");
-    badge.textContent = "Produk unggulan";
-    card.append(badge);
-  }
-
   if (product.image) {
     const image = document.createElement("img");
     image.classList.add("product-img");
     image.src = product.image;
-    image.alt = `Foto ${product.name}`;
+    image.alt = product.alt ?? `Foto ${product.name}`;
     image.width = 800;
     image.height = 800;
     image.loading = "lazy";
     card.append(image);
   }
 
-  const title = document.createElement("h3");
-  title.textContent = product.name;
+  if (product.featured) {
+    const badge = document.createElement("span");
+    badge.classList.add("featured-badge");
+    badge.textContent = "Unggulan";
+    card.append(badge);
+  }
+
+  const stok = document.createElement("span");
+  stok.classList.add("stock-badge");
+  if (status.className) {
+    stok.classList.add(status.className);
+  }
+  stok.textContent = status.label;
+  card.append(stok);
 
   const kategori = document.createElement("p");
   kategori.classList.add("category-note");
   kategori.textContent = labelKategori(product.category);
+
+  const title = document.createElement("h3");
+  title.textContent = product.name;
 
   const deskripsi = document.createElement("p");
   deskripsi.textContent = product.description;
@@ -110,26 +110,16 @@ function createProductCard(product) {
   harga.classList.add("price");
   harga.textContent = formatRupiah(product.price);
 
-  const stok = document.createElement("span");
-  stok.classList.add("stock-badge");
-  if (status.className) {
-    stok.classList.add(status.className);
-  }
-  stok.textContent = status.label;
+  const aksi = document.createElement("div");
+  aksi.classList.add("card-actions");
 
-  const aksi = document.createElement("p");
-  aksi.textContent = product.stock > 0 ? "Siap dipesan" : "Hubungi admin";
+  const tombol = document.createElement("a");
+  tombol.classList.add("button", "button--outline");
+  tombol.href = "kontak.html";
+  tombol.textContent = product.stock > 0 ? "Tanya produk" : "Tanya ketersediaan";
+  aksi.append(tombol);
 
-  const tombolSembunyi = document.createElement("button");
-  tombolSembunyi.type = "button";
-  tombolSembunyi.classList.add("ghost-button");
-  tombolSembunyi.textContent = "Sembunyikan";
-  tombolSembunyi.addEventListener("click", () => {
-    card.remove();
-    produkRingkasan.textContent = `${product.name} disembunyikan dari tampilan sementara. Data JSON belum berubah.`;
-  });
-
-  card.append(title, kategori, deskripsi, harga, stok, aksi, tombolSembunyi);
+  card.append(kategori, title, deskripsi, harga, aksi);
   return card;
 }
 
@@ -178,7 +168,6 @@ async function loadProducts() {
     setStatus("loading", "Memuat data produk...");
 
     const response = await fetch(DATA_URL);
-    console.log("Response ok:", response.ok, "| status:", response.status);
 
     if (!response.ok) {
       throw new Error(`HTTP status ${response.status}`);
@@ -192,7 +181,6 @@ async function loadProducts() {
 
     products = data;
     isLoaded = true;
-    console.table(products);
 
     renderFeatured(products);
     applyFilter(activeCategory);
