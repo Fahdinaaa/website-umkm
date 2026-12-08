@@ -1,74 +1,44 @@
-# Kopi Tan — Website Profil & Katalog UMKM
+# Website Profil UMKM - Kopi Tan
 
-Website profil usaha, katalog produk dinamis, galeri dokumentasi, dan layanan kontak interaktif untuk mendukung transformasi digital UMKM **Kopi Tan**.
+Website profil usaha, katalog produk dinamis berbasis JSON, galeri dokumentasi, dan layanan kontak interaktif untuk membantu pelanggan mengenal produk, mengecek ketersediaan stok, serta menghubungi UMKM **Kopi Tan** secara mudah.
 
-**Live Demo:** [https://fahdinaaa.github.io/website-umkm/](https://fahdinaaa.github.io/website-umkm/)
+## Fitur
 
----
----
+- Beranda profil UMKM dengan produk unggulan, tombol promo interaktif, dan audio suasana kedai.
+- Halaman profil usaha (`tentang.html`) yang memuat cerita merek, proses penyeduhan, nilai utama, dan tim.
+- Halaman produk (`produk.html`) dengan tabel harga, katalog dinamis JSON (`products.json`), filter kategori, status stok, serta accordion FAQ berbasis Bootstrap 5.3.8.
+- Galeri media (`galeri.html`) yang menampilkan dokumentasi sangrai, penyajian, dan suasana kedai.
+- Form kontak (`kontak.html`) dan langganan *newsletter* dengan validasi *real-time*, pratinjau simulasi, serta penyimpanan preferensi di `localStorage`.
+- Tampilan responsif (*mobile-first* dengan CSS Grid/Flexbox) dan integrasi Bootstrap 5.3.8 secara selektif.
 
-## Target Pengguna & Kebutuhan
-- **Target Pengguna:** Pelanggan kopi lokal, penikmat seduhan manual (*manual brew*), serta calon pembeli biji kopi kemasan yang mencari informasi menu, ketersediaan stok, dan lokasi/kontak kedai secara cepat melalui perangkat *mobile* maupun *desktop*.
-- **Kebutuhan yang Dibantu:** Menyediakan katalog menu yang mudah difilter berdasarkan kategori, informasi transparansi stok dan harga, serta simulasi pengiriman pesan atau langganan informasi promo kedai.
+## Struktur Folder
 
-## Riwayat Pengembangan & Batasan Sistem
-- **Fondasi P01–P08:** Proyek ini melanjutkan fondasi struktur HTML5 semantik, *design tokens* CSS, tata letak responsif, dan halaman dasar yang dibangun pada pertemuan P01–P08 dalam satu repositori (`Fahdinaaa/website-umkm`) dengan mempertahankan riwayat *commit* bertahap hingga tahap akhir (P15–P16).
-- **Batasan & Simulasi:** Seluruh data produk (`data/products.json`), harga, dan stok merupakan data *dummy* untuk keperluan pembelajaran. Fitur formulir kontak dan *newsletter* bekerja secara simulasi di sisi klien (*client-side* dengan `localStorage`) dan tidak mengirimkan data ke *server* atau email sungguhan.
+- `index.html`
+- `tentang.html`
+- `produk.html`
+- `galeri.html`
+- `kontak.html`
+- `css/` (`style.css`)
+- `js/` (`catalog-api.js`, `form.js`, `newsletter.js`, `script.js`, dan berkas awal `app.js`)
+- `data/` (`products.json`)
+- `assets/` (gambar produk dari Pixabay, visual kedai dari AI Image Generator, dan audio latar dari Pixabay)
 
-## Daftar Halaman & Fitur Utama
-Website ini terdiri dari 5 halaman saling terhubung dengan fokus pada aksesibilitas (*semantic HTML*, *skip-link*, atribut ARIA, dan navigasi *keyboard*):
+## Cara Menjalankan
 
-1. **Beranda (`index.html`)** — *Hero section* berlapis, produk unggulan, ringkasan nilai merek, audio latar suasana kedai, dan ajakan bertindak (*CTA*).
-2. **Tentang Kami (`tentang.html`)** — Profil dan sejarah singkat Kopi Tan, proses penyeduhan, nilai utama, serta tim pengelola.
-3. **Produk (`produk.html`)** — Katalog produk statis, tabel perbandingan harga, katalog dinamis berbasis `products.json` dengan filter kategori dan status stok, serta **FAQ interaktif (*accordion*)**.
-4. **Galeri (`galeri.html`)** — Dokumentasi visual proses sangrai, penyajian, dan suasana kedai.
-5. **Kontak (`kontak.html`)** — Formulir pesan pelanggan dengan validasi *real-time*, pratinjau data terkirim, penyimpanan preferensi via `localStorage`, serta formulir langganan *newsletter*.
+Jalankan menggunakan ekstensi **Live Server** di Visual Studio Code atau server statis lokal lainnya (agar pemuatan `data/products.json` lewat `fetch()` tidak terkena pembatasan CORS), lalu buka `index.html`.
 
----
+## Live URL
 
-## Teknologi yang Digunakan
-- **HTML5 Semantik** — Struktur dokumen terstandar dengan dukungan aksesibilitas (`aria-live`, `aria-current`, `aria-invalid`, `aria-expanded`, dan *skip-to-content*).
-- **CSS3 (`css/style.css`)** — Menggunakan *CSS Custom Properties* (*design tokens* untuk palet warna bumi, tipografi *Instrument Serif*, *DM Sans*, dan *DM Mono*), *CSS Grid*, serta *Flexbox*.
-- **JavaScript ES6+ (`js/`)** — Manipulasi DOM modular untuk tombol promo (`script.js`), pemuatan data JSON asinkron (`catalog-api.js`), validasi formulir & pratinjau (`form.js`), serta langganan *newsletter* (`newsletter.js`).
-- **Bootstrap 5.3.8 (CDN)** — Diintegrasikan secara selektif pada tahap **P14** untuk komponen interaktif FAQ tanpa menimpa identitas visual *custom CSS*.
+https://fahdinaaa.github.io/website-umkm/
 
----
+## Riwayat Pengembangan & Batasan
 
-## Sumber & Atribusi Aset Media
-Seluruh aset visual dan audio pada proyek ini menggunakan aset bebas royalti (*royalty-free*) dan generatif yang dikurasi sesuai identitas merek **Kopi Tan**:
+- **Fondasi P01–P08:** Melanjutkan struktur HTML5 semantik, *design tokens* CSS, dan tata letak responsif 5 halaman pada repositori yang sama (`Fahdinaaa/website-umkm`), lalu dikembangkan bertahap pada P09–P15.
+- **Batasan Sistem:** Seluruh data produk (`products.json`) merupakan data *dummy* pembelajaran, dan pengiriman formulir bersifat simulasi di sisi klien (*client-side* dengan `localStorage`) tanpa pengiriman ke *server* sungguhan.
 
-- **Foto Produk & Suasana Umum:** Diperoleh dari [Pixabay](https://pixabay.com/) (lisensi bebas royalti untuk penggunaan komersial maupun edukasi).
-- **Visual Suasana Toko:** Dihasilkan menggunakan bantuan **AI Image Generator** (*generative AI*) untuk menyesuaikan atmosfer dan estetika kedai Kopi Tan.
-- **Audio Latar (`index.html`):** Diperoleh dari pustaka musik/efek suara bebas royalti [Pixabay](https://pixabay.com/).
+## Catatan Quality Assurance
 
----
-
-## Integrasi Antarmuka & Bootstrap 
-Bootstrap dimuat melalui CDN secara selektif **hanya pada halaman `produk.html`**, sementara keseluruhan identitas visual, *layout*, navigasi, dan formulir tetap dikendalikan penuh oleh *custom CSS* (`css/style.css`):
-
-- **Urutan Pemanggilan CSS:** `bootstrap.min.css` ditempatkan di dalam `<head>` **sebelum** `css/style.css` agar aturan gaya kustom Kopi Tan tetap menjadi prioritas utama jika terjadi tumpang tindih aturan.
-- **Komponen yang Diterapkan:** *Accordion* **Pertanyaan Umum (`#faq`)** menggunakan kelas `.accordion`, `.accordion-item`, `.accordion-header`, `.accordion-button`, dan `.accordion-collapse` dengan atribut `data-bs-toggle="collapse"`.
-- **Interaksi JavaScript:** Menggunakan `bootstrap.bundle.min.js` sebelum tag penutup `</body>` untuk menangani perilaku buka-tutup panel FAQ dan dukungan aksesibilitas *keyboard*.
-- **Penyesuaian Gaya (`style.css`):** Menambahkan variabel kustom `--bs-accordion-*` pada `.faq .accordion` agar warna latar, garis tepi, fokus, dan bentuk tombol *accordion* menyatu dengan palet warna bumi Kopi Tan.
-
----
-
-## Struktur Direktori
-```text
-website-umkm/
-├── index.html          # Halaman utama
-├── tentang.html        # Halaman profil & cerita merek
-├── produk.html         # Halaman katalog produk & FAQ (Bootstrap 5.3.8)
-├── galeri.html         # Halaman dokumentasi galeri foto
-├── kontak.html         # Halaman informasi kontak & formulir interaktif
-├── css/
-│   └── style.css       # Stylesheet utama, design tokens, & override accordion
-├── js/
-│   ├── catalog-api.js  # Fetch data JSON, filter kategori, & render kartu
-│   ├── form.js         # Validasi formulir kontak, pratinjau, & localStorage
-│   ├── newsletter.js   # Validasi & umpan balik form newsletter
-│   ├── script.js       # Skrip interaksi tombol promo beranda
-│   └── app.js          # Berkas katalog versi awal (legacy / tidak aktif)
-├── data/
-│   └── products.json   # Sumber data katalog produk
-└── README.md           # Dokumentasi proyek
+- **Console:** Bebas dari galat (*error* merah) dan peringatan kritis pada seluruh 5 halaman saat navigasi, filter kategori, accordion FAQ, maupun pengiriman form dijalankan.
+- **Network:** Seluruh berkas HTML, CSS, JavaScript, `data/products.json`, aset media, dan CDN Bootstrap 5.3.8 termuat normal dengan status `200 OK` tanpa status `404`.
+- **Responsive:** Diuji pada ukuran layar *mobile* (`375 px`), *tablet* (`768 px`), dan *desktop* (`1280 px`); seluruh tata letak rapi tanpa *horizontal scroll*.
+- **Lighthouse:** Diaudit menggunakan Chrome DevTools Lighthouse dengan skor baik pada aspek *Accessibility*, *Best Practices*, dan *SEO* berkat penggunaan HTML semantik, label form, *skip-link*, dan atribut `alt` pada gambar.
