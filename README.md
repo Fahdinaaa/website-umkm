@@ -43,8 +43,8 @@ Seluruh aset visual dan audio pada proyek ini menggunakan aset bebas royalti (*r
 
 ---
 
-## Integrasi Antarmuka & Bootstrap 5.3.8 (Tahap P14)
-Bootstrap 5.3.8 dimuat melalui CDN secara selektif **hanya pada halaman `produk.html`**, sementara keseluruhan identitas visual, *layout*, navigasi, dan formulir tetap dikendalikan penuh oleh *custom CSS* (`css/style.css`):
+## Integrasi Antarmuka & Bootstrap 
+Bootstrap dimuat melalui CDN secara selektif **hanya pada halaman `produk.html`**, sementara keseluruhan identitas visual, *layout*, navigasi, dan formulir tetap dikendalikan penuh oleh *custom CSS* (`css/style.css`):
 
 - **Urutan Pemanggilan CSS:** `bootstrap.min.css` ditempatkan di dalam `<head>` **sebelum** `css/style.css` agar aturan gaya kustom Kopi Tan tetap menjadi prioritas utama jika terjadi tumpang tindih aturan.
 - **Komponen yang Diterapkan:** *Accordion* **Pertanyaan Umum (`#faq`)** menggunakan kelas `.accordion`, `.accordion-item`, `.accordion-header`, `.accordion-button`, dan `.accordion-collapse` dengan atribut `data-bs-toggle="collapse"`.
