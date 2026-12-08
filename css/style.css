@@ -1179,3 +1179,24 @@ fieldset + .field-error { margin-bottom: var(--space-3); }
 .catalog-status.success { color: var(--color-success-text); background: var(--color-success-bg); }
 .catalog-status.empty { color: var(--color-muted); background: var(--color-surface-soft); }
 .catalog-status.error { color: var(--color-danger-text); background: var(--color-danger-bg); }
+
+.faq .accordion {
+  --bs-accordion-bg: var(--color-surface);
+  --bs-accordion-color: var(--color-text);
+  --bs-accordion-border-color: var(--color-border);
+  --bs-accordion-btn-color: var(--color-text);
+  --bs-accordion-btn-bg: var(--color-surface);
+  --bs-accordion-active-color: var(--color-text);
+  --bs-accordion-active-bg: var(--color-accent);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px var(--color-focus);
+}
+.faq .accordion-button {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.faq .accordion-button:hover {
+  color: var(--color-text);
+  background: var(--color-accent);
+}
